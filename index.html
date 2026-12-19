@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7ff">
+  <title>Student Registration Form</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #18233b;
+      background: #f4f7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 18px;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(83, 107, 227, 0.16), transparent 28rem),
+        radial-gradient(circle at 92% 88%, rgba(56, 189, 173, 0.14), transparent 26rem),
+        #f4f7ff;
+    }
+
+    .page {
+      width: min(100%, 780px);
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: #4f63d2;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      letter-spacing: -0.03em;
+      color: #17213a;
+    }
+
+    .header p {
+      margin: 10px 0 0;
+      color: #64718c;
+      font-size: 0.98rem;
+    }
+
+    .card {
+      padding: clamp(22px, 5vw, 38px);
+      border: 1px solid #e1e6f2;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 18px 50px rgba(32, 49, 98, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #27334e;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .req {
+      color: #e04f64;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #d7dfee;
+      border-radius: 10px;
+      outline: none;
+      background: #fbfcff;
+      color: #1c2943;
+      font: inherit;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #536be3;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(83, 107, 227, 0.14);
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: transform 140ms ease, background 140ms ease, opacity 140ms ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-submit {
+      flex: 1;
+      background: #536be3;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(83, 107, 227, 0.24);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: #425ad0;
+    }
+
+    .btn-reset {
+      border: 1px solid #d7dfee;
+      background: #ffffff;
+      color: #4f5d75;
+    }
+
+    .btn-reset:hover:not(:disabled) {
+      background: #f5f7fc;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+
+    .status {
+      display: none;
+      margin: 18px 0 0;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.success {
+      border: 1px solid #b8e6d0;
+      background: #eefbf4;
+      color: #16603d;
+    }
+
+    .status.error {
+      border: 1px solid #f2c2c6;
+      background: #fff4f4;
+      color: #9e2f38;
+    }
+
+    .note {
+      margin: 16px 0 0;
+      text-align: center;
+      color: #828ea6;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 26px 14px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <span class="eyebrow">MCA Assignment</span>
+      <h1>Student Registration</h1>
+      <p>Fill in your details below to register. All fields marked with * are required.</p>
+    </header>
+
+    <section class="card" aria-label="Student registration form">
+      <form id="registration-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="student-name">Student Name <span class="req">*</span></label>
+            <input id="student-name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required maxlength="254">
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" placeholder="e.g., 9876543210" autocomplete="tel" inputmode="tel" required maxlength="20" pattern="[0-9+\(\) .\-]{7,20}">
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input id="dob" name="dob" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender <span class="req">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="" selected disabled>Select gender</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Non-binary">Non-binary</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="course">Course <span class="req">*</span></label>
+            <select id="course" name="course" required>
+              <option value="" selected disabled>Select course</option>
+              <option value="MCA">MCA</option>
+              <option value="BCA">BCA</option>
+              <option value="MBA">MBA</option>
+              <option value="MSc Computer Science">MSc Computer Science</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="address">Address <span class="req">*</span></label>
+            <textarea id="address" name="address" placeholder="Enter your full address" autocomplete="street-address" required maxlength="500"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="btn-submit">Submit Registration</button>
+          <button type="reset" class="btn-reset">Reset</button>
+        </div>
+
+        <p id="status-msg" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <p class="note">Registration details are saved directly to Google Sheets.</p>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL8jmUT_E2GLLwgZzHNH94qIKuPY9w-UwDs9sKDUA8J6EVxDcfqPO-TxKV1e8UugyDCg/exec";
+
+    const form = document.getElementById("registration-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusMsg = document.getElementById("status-msg");
+    const dobInput = document.getElementById("dob");
+
+    const today = new Date();
+    dobInput.max = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+    function showStatus(text, type) {
+      statusMsg.textContent = text;
+      statusMsg.className = `status show ${type}`;
+    }
+
+    form.addEventListener("reset", () => {
+      statusMsg.textContent = "";
+      statusMsg.className = "status";
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
+      statusMsg.className = "status";
+
+      try {
+        const formData = new FormData(form);
+        const body = new URLSearchParams();
+        for (const [key, value] of formData.entries()) {
+          body.append(key, value.toString().trim());
+        }
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: body.toString()
+        });
+
+        if (!response.ok) {
+          throw new Error(`Server returned HTTP ${response.status}.`);
+        }
+
+        const text = (await response.text()).trim();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          throw new Error("Received an unexpected response from Google Apps Script.");
+        }
+
+        if (!data || data.success !== true) {
+          throw new Error((data && data.message) || "Could not save registration.");
+        }
+
+        form.reset();
+        showStatus("Registration submitted successfully! Your details have been saved.", "success");
+      } catch (error) {
+        const detail = error instanceof TypeError
+          ? "Could not reach the Google Apps Script web app. Make sure it is deployed with access set to 'Anyone'."
+          : error.message;
+        showStatus(`Registration failed: ${detail}`, "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Registration";
+      }
+    });
+  </script>
+</body>
+</html>
